@@ -7,7 +7,7 @@ export function createQuestionForm() {
   return new FormGroup({
     question: new FormControl('', {
       nonNullable: true,
-      validators: [],
+      validators: [noWhiteSpaceValidator],
     }),
     multiple_answers: new FormControl(false, { nonNullable: true }),
     answers: new FormArray([
@@ -17,13 +17,22 @@ export function createQuestionForm() {
   });
 }
 
+export function createVotingForm(answerCount: number) {
+  return new FormArray(
+    Array.from(
+      { length: answerCount },
+      () => new FormControl(false, { nonNullable: true })
+    )
+  );
+}
+
 /**
  * Form for validating answers
  */
 export function createAnswerForm() {
   return new FormControl('', {
     nonNullable: true,
-    validators: [Validators.pattern(/.*\p{L}.*/u)],
+    validators: [noWhiteSpaceValidator],
   });
 }
 
@@ -47,7 +56,8 @@ export function createSurveyForm() {
  * Custom validator for whitespaces
  */
 export function noWhiteSpaceValidator(control: AbstractControl) {
-  return control.value?.trim() ? null : { whitespace: true };
+  return control.value?.trim().length > 0
+    ? null
+    : { whitespace: true };
 }
-
 

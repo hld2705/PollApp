@@ -17,8 +17,26 @@
         </div>
         <h1>{{survey()?.title}}</h1>
         <p>{{survey()?.description}}</p>
-        <div>
-           
+        <div class="surveydetails__questions">
+            @for (question of questions(); track question.id) {
+            <div class="surveydetails__question">
+                <h2>{{question.text}}</h2>
+                <p>More than one answers are possible.</p>
+                @for (answer of answers(); track answer.id) {
+                @if (answer.question_id === question.id) {
+                <div class="surveydetails__answer">
+                    <input type="checkbox">
+                    <p>{{answer.text}}</p>
+                </div>
+                }
+                }
+            </div>
+            }
+        </div>
+        <div class="surveydetails__leftbubble--placementbutton">
+            <div class="surveydetails__leftbubble-completebutton">
+                <p>Complete survey</p>
+            </div>
         </div>
     </div>
 

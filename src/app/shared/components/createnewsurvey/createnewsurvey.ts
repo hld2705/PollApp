@@ -60,15 +60,27 @@ export class Createnewsurvey {
   /**
    * Gets 'raw value' from survey forms, checks if the survey is valid, and pushes it to the next function that actually pushes the same values to supabase
    */
-  publishSurvey() {
-    const surveyData = this.survey.getRawValue();
+  async publishSurvey() {
+    console.log('SUBMIT FUNCTION CALLED');
+
     this.submitted = true;
     this.survey.markAllAsTouched();
 
     if (this.survey.invalid) {
-      return
-    } else {
-      pushToSupabase(surveyData)
+      console.log('FORM INVALID:', this.survey.getRawValue());
+      return;
+    }
+
+    try {
+      const surveyData = this.survey.getRawValue();
+
+      console.log('SENDING DATA:', surveyData);
+
+      await pushToSupabase(surveyData);
+
+      console.log('SURVEY SUCCESSFULLY PUBLISHED');
+    } catch (error) {
+      console.error('ERROR PUBLISHING SURVEY:', error);
     }
   }
 

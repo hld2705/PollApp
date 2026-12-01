@@ -6,6 +6,8 @@ import { readSurveySupabase } from '../../services/survey.service';
 import { DatePipe } from '@angular/common';
 import { Question } from '../../interfaces/interfaces';
 import { Answer } from '../../interfaces/interfaces';
+import { readQuestionSupabase } from '../../services/survey.service';
+import { readAnswerSupabase } from '../../services/survey.service';
 
 @Component({
   selector: 'app-surveydetails',
@@ -15,15 +17,29 @@ import { Answer } from '../../interfaces/interfaces';
 })
 export class Surveydetails {
   private route = inject(ActivatedRoute);
-  surveyId: string | null = this.route.snapshot.paramMap.get('id');
+  surveyId = Number(this.route.snapshot.paramMap.get('id'));
 
-  surveys = signal<Survey[]>([]);
   survey = signal<Survey | null>(null);
+  questions = signal<Question[]>([]);
+  answers = signal<Answer[]>([]);
 
   async ngOnInit() {
-    const allSurveys = await readSurveySupabase();
-    const selectedSurvey = allSurveys.find(survey => survey.id === Number(this.surveyId));
-    this.survey.set(selectedSurvey ?? null);
+    const surveys = await readSurveySupabase();
+    const selectedSurvey = surveys.find(survey => survey.id === this.surveyId);
+
+    if (!selectedSurvey) return;
+
+    this.survey.set(selectedSurvey);
+
+    const questions = await readQuestionSupabase(selectedSurvey.id);
+    this.questions.set(questions);
+
+    if (questions.length === 0) return;
+
+    const questionId = questions.map(question => question.id);
+    const answers = await readAnswerSupabase(questionId);
+
+    this.answers.set(answers);
   }
 
 }

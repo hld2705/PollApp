@@ -65,13 +65,13 @@
     }
 }
 
-@mixin checkbox() {
+@mixin checkbox($appearance: none, $border: 1.5px solid #FFFFFF) {
     width: 15px;
     height: 15px;
     border-radius: 3px;
-    border: 1.5px solid #FFFFFF;
+    border: $border;
     padding: 0px;
-    appearance: none;
+    appearance: $appearance;
 
     &:checked {
         background-image: url('/assets/checkbox_checked.svg');
@@ -80,5 +80,12 @@
         background-size: contain;
         border: none;
     }
-
 }
+
+
+@mixin grid(){
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+

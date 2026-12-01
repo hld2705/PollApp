@@ -25,9 +25,32 @@
         background-color: #8E70991A;
         width: 100%;
 
+        &--placementbutton {
+            @include mx.flex-center($align: flex-end, $flex-direction: column, $justify: center);
+            width: 100%;
+        }
+
+        &-completebutton {
+            border-radius: 10px;
+            padding: 8px 12px;
+            background-color: #FFB7704D;
+            cursor: pointer;
+
+            &.surveydetails__leftbubble-completebutton p,
+            p {
+                @include mx.nokora($weight: 700, $size: 16px);
+                margin: 0;
+            }
+
+            &:hover {
+                background-color: #facea5;
+            }
+        }
+
         h1 {
             @include mx.nerko-one($family: 'Nerko One', $weight: 400, $size: 56px);
             color: #EE9236;
+            margin: 0px;
         }
 
         p {
@@ -43,5 +66,32 @@
             @include mx.mullish($size: 14px, $weight: 500, $color: 'black');
             margin: 0px;
         }
+    }
+
+    &__questions {
+        @include mx.grid();
+    }
+
+    &__questions h2 {
+        @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
+    }
+
+    &__question p {
+        @include mx.mullish($size: 14px, $weight: 400, $color: 'black');
+    }
+
+    &__answer {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: flex-start);
+        gap: 15px;
+        cursor: pointer;
+
+        p {
+            margin: 5px;
+            @include mx.mullish($size: 16px, $weight: 400, $color: 'black');
+        }
+    }
+
+    &__answer input {
+        @include mx.checkbox($appearance: auto, $border: 1.5px solid #35273A)
     }
 }
