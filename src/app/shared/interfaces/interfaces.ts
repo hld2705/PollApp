@@ -32,3 +32,10 @@ export interface Answer{
   question_id: number;
   text: string
 }
+
+export interface Vote {
+    id: number;
+    question_id: number;
+    answer_id: number;
+    created_at: string;
+}

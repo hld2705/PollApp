@@ -2,6 +2,7 @@ import { Survey } from "../interfaces/interfaces";
 import { supabase } from "./supabase";
 import { Question } from "../interfaces/interfaces";
 import { Answer } from '../interfaces/interfaces';
+import { FormArray, FormControl, AbstractControl } from '@angular/forms';
 
 /**
  * Takes all the gathered data from angular forms, forwards id to pushQuestionsToSupabase and pushes all of the gathered data to supabase
@@ -88,4 +89,29 @@ export async function readAnswerSupabase(questionId: number[]): Promise<Answer[]
         .in('question_id', questionId)
     if (error) throw error;
     return Answers ?? []
+}
+
+export function atLeastOneCheckedValidator(control: AbstractControl) {
+    const answers = control as FormArray<FormControl<boolean>>;
+    return answers.controls.some(answer => answer.value)
+        ? null
+        : { requiredSelection: true };
+}
+
+export async function insertVotesSupabase(votes: { question_id: number; answer_id: number }[]) {
+    const { error } = await supabase
+        .from('Votes')
+        .insert(votes);
+    if (error) throw error;
+}
+
+export async function readVotesSupabase(questionIds: number[]) {
+    const { data, error } = await supabase
+        .from('Votes')
+        .select('*')
+        .in('question_id', questionIds);
+
+    if (error) throw error;
+
+    return data ?? [];
 }

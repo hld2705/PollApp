@@ -1,4 +1,5 @@
 import { FormArray, FormControl, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { atLeastOneCheckedValidator } from '../services/survey.service'
 
 /**
  * Form for validating questions
@@ -17,12 +18,18 @@ export function createQuestionForm() {
   });
 }
 
+/**
+ * Needed for the live survey results, this FormArray will count the inputfields marked as checked and forward the needed info
+ */
 export function createVotingForm(answerCount: number) {
   return new FormArray(
     Array.from(
       { length: answerCount },
       () => new FormControl(false, { nonNullable: true })
-    )
+    ),
+    {
+      validators: [atLeastOneCheckedValidator]
+    }
   );
 }
 

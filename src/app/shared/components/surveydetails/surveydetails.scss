@@ -8,6 +8,10 @@
     background-color: white;
 }
 
+.bubblesplacement {
+    @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+}
+
 .surveydetails {
     @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
     width: 85%;
@@ -82,16 +86,68 @@
 
     &__answer {
         @include mx.flex-center($align: center, $flex-direction: row, $justify: flex-start);
-        gap: 15px;
+        gap: 5px;
         cursor: pointer;
+
+        &:hover {
+            background-color: #facea5;
+        }
 
         p {
             margin: 5px;
             @include mx.mullish($size: 16px, $weight: 400, $color: 'black');
         }
+
+        input {
+            @include mx.checkbox($appearance: none, $border: 1.5px solid #35273A);
+            cursor: pointer;
+        }
+
+        p.surveydetails__answer--counter {
+            margin: 0px;
+            @include mx.mullish($size: 16px, $weight: 700, $color: 'black');
+        }
     }
 
-    &__answer input {
-        @include mx.checkbox($appearance: auto, $border: 1.5px solid #35273A)
+    &__rightbubble {
+        @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
+        padding-left: 20px;
+
+        &--header {
+            @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+            gap: 15px;
+        }
+
+        p {
+            @include mx.nerko-one($family: 'Nerko One', $weight: 400, $size: 32px);
+            color: black;
+            margin: 0px;
+            white-space: nowrap;
+        }
+
+        h2 {
+            @include mx.nerko-one($family: 'Nerko One', $weight: 400, $size: 32px);
+            margin: 0px;
+        }
+
+        &--content {
+            @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
+
+            h3 {
+                @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
+            }
+
+            p {
+                @include mx.mullish($size: 14px, $weight: 700, $color: 'black');
+            }
+
+        }
+
+        &-result {
+            @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
+        }
+
+
     }
+
 }
