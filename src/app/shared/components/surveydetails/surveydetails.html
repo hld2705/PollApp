@@ -19,10 +19,12 @@
             <h1>{{survey()?.title}}</h1>
             <p>{{survey()?.description}}</p>
             <div class="surveydetails__questions">
-                @for (question of questions(); track question.id) {
+                @for (question of questions(); track question.id; let i = $index) {
                 <div class="surveydetails__question">
-
-                    <h2>{{ question.text }}</h2>
+                    <div class="surveydetails__question--placement">
+                        <p>{{i + 1}}.</p>
+                        <h2>{{ question.text }}</h2>
+                    </div>
                     <p>More than one answers are possible.</p>
 
                     @for (answer of answersForQuestion(question.id); track answer.id; let i = $index) {
@@ -51,22 +53,26 @@
                 </div>
 
                 <div class="surveydetails__rightbubble--content">
-                    @for (question of questions(); track question.id) {
-                    <h3>{{ question.text }}</h3>
-
-                    @for (answer of answersForQuestion(question.id); track answer.id; let index = $index) {
-                    <div class="surveydetails__answer-result">
-                        <p>{{index|numberToLetter}}</p>
-
-                        <div class="surveydetails__answer-progress">
-                            <div class="surveydetails__answer-progress-fill"
-                                [style.width.%]="answerPercentage(question.id, answer.id)">
-                            </div>
-                        </div>
-
-                        <p>{{ answerPercentage(question.id, answer.id) }}%</p>
+                    @for (question of questions(); track question.id; let index = $index) {
+                    <div class="surveydetails__rightbubble--question">
+                        <p>{{index + 1}}. </p>
+                        <h3>{{ question.text }}</h3>
                     </div>
-                    }
+                    <div class="surveydetails__rightbubble-results">
+                        @for (answer of answersForQuestion(question.id); track answer.id; let index = $index) {
+                        <div class="surveydetails__rightbubble-result">
+                            <p>{{index|numberToLetter}}</p>
+
+                            <div class="surveydetails__rightbubble-progress">
+                                <div class="surveydetails__rightbubble-progress-fill"
+                                    [style.width.%]="answerPercentage(question.id, answer.id)">
+                                </div>
+                            </div>
+
+                            <p>{{ answerPercentage(question.id, answer.id) }}%</p>
+                        </div>
+                        }
+                    </div>
                     }
                 </div>
             </div>

@@ -1,5 +1,6 @@
 @use '../../../../mixins/main-mixin.scss' as mx;
 @use '../createnewsurvey/createnewsurvey';
+@use '../../../../styles/mediaquery/mediaquery' as media;
 
 :host {
     background-color: #35263a;
@@ -261,3 +262,45 @@ body::-webkit-scrollbar-thumb {
         scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
     }
 }
+
+@include media.respond(zero, medium) {
+    .yoursurveys {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-top: 20px;
+
+        h1 {
+            margin: 0px;
+            font-size: 54px;
+        }
+
+        h2{
+            font-size: 24px;
+        }
+    }
+
+    .surveyfilter{
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .surveyfilter__active p{
+        font-size: 14px;
+    }
+
+    .surveyfilter__past p{
+        font-size: 14px;
+    }
+
+    .allsurveys {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+        overflow-y: visible;
+        max-height: none;
+    }
+
+}
+

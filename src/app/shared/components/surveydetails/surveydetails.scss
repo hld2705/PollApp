@@ -19,6 +19,7 @@
     &__header {
         @include mx.flex-center($align: center, $flex-direction: row, $justify: space-between);
         width: 100%;
+        margin-bottom: 30px;
     }
 
     &__leftbubble {
@@ -78,10 +79,23 @@
 
     &__questions h2 {
         @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
+        margin: 5px;
+        margin-bottom: 8px;
     }
 
     &__question p {
         @include mx.mullish($size: 14px, $weight: 400, $color: 'black');
+        margin: 5px;
+        margin-bottom: 8px;
+    }
+
+    &__question--placement {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: flex-start);
+        gap: 10px;
+    }
+
+    &__question--placement p {
+        @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
     }
 
     &__answer {
@@ -143,11 +157,46 @@
 
         }
 
-        &-result {
+        &-results {
             @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
+            width: 100%;
+            gap: 10px;
         }
 
+        &-result {
+            display: grid;
+            grid-template-columns: 25px minmax(0, 1fr) 45px;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
 
+        &--question {
+            @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+            gap: 20px;
+
+
+        }
+
+        &--question p {
+            @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
+        }
+
+        &-progress {
+
+            width: 100%;
+            height: 14px;
+            background-color: #EDEDED;
+            border-radius: 0 20px 20px 0;
+            overflow: hidden;
+
+            &-fill {
+                height: 100%;
+                background-color: #FFB770;
+                border-radius: 0 20px 20px 0;
+                transition: width 0.4s ease;
+            }
+        }
     }
 
 }

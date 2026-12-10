@@ -47,7 +47,6 @@ export class Createnewsurvey {
     this.category = category === 'All Surveys' ? '' : category;
     this.survey.controls.category.setValue(this.category);
     this.menuOpen = false;
-
   }
 
   /**
@@ -61,27 +60,38 @@ export class Createnewsurvey {
    * Gets 'raw value' from survey forms, checks if the survey is valid, and pushes it to the next function that actually pushes the same values to supabase
    */
   async publishSurvey() {
-    console.log('SUBMIT FUNCTION CALLED');
-
     this.submitted = true;
     this.survey.markAllAsTouched();
-
     if (this.survey.invalid) {
-      console.log('FORM INVALID:', this.survey.getRawValue());
-      return;
-    }
-
+      return;}
     try {
       const surveyData = this.survey.getRawValue();
-
-      console.log('SENDING DATA:', surveyData);
-
-      await pushToSupabase(surveyData);
-
-      console.log('SURVEY SUCCESSFULLY PUBLISHED');
+      const category = surveyData.category || 'All Surveys';
+      const cleanedData = {...surveyData, category, questions: this.cleanedQuestionsData(surveyData.questions)
+      };
+      if (cleanedData.questions.length === 0) {
+        return;}
+      await pushToSupabase(cleanedData);
     } catch (error) {
       console.error('ERROR PUBLISHING SURVEY:', error);
     }
+  }
+
+  /**
+   * Function that cleans the empty fields of questions and answers before uploading it on to supabase
+   */
+  cleanedQuestionsData(questions: any[]) {
+    return questions
+      .map(question => ({...question,
+        question: question.question.trim(),
+        answers: question.answers
+          .map((answer: string) => answer.trim())
+          .filter((answer: string) => answer.length > 0)
+      }))
+      .filter(question =>
+        question.question.length > 0 &&
+        question.answers.length > 0
+      );
   }
 
   deleteInput(input: AbstractControl) {

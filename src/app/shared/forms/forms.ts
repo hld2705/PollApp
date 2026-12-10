@@ -8,7 +8,7 @@ export function createQuestionForm() {
   return new FormGroup({
     question: new FormControl('', {
       nonNullable: true,
-      validators: [noWhiteSpaceValidator],
+      validators: [],
     }),
     multiple_answers: new FormControl(false, { nonNullable: true }),
     answers: new FormArray([
@@ -39,7 +39,7 @@ export function createVotingForm(answerCount: number) {
 export function createAnswerForm() {
   return new FormControl('', {
     nonNullable: true,
-    validators: [noWhiteSpaceValidator],
+    validators: [],
   });
 }
 

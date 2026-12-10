@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Question, Answer, Survey, Vote } from '../../interfaces/interfaces';
 import { readQuestionSupabase, readAnswerSupabase, readSurveySupabase, insertVotesSupabase, readVotesSupabase } from '../../services/survey.service';
@@ -16,6 +16,8 @@ import { numberToLetter } from '../../pipes/numberToLetter'
 export class Surveydetails {
   private route = inject(ActivatedRoute);
   surveyId = Number(this.route.snapshot.paramMap.get('id'));
+  private router = inject(Router);
+
 
   votingForms = signal<Record<number, FormArray<FormControl<boolean>>>>({});
   survey = signal<Survey | null>(null);
@@ -89,9 +91,8 @@ export class Surveydetails {
     if (votes.length === 0) return;
     try {
       await insertVotesSupabase(votes);
-      console.log('Votes successfully saved!');
+      await this.router.navigate(['/']);
     } catch (error) {
-      console.error('Error saving votes:', error);
     }
   }
 
@@ -106,6 +107,6 @@ export class Surveydetails {
 
     if (questionVotes.length === 0) return 0;
 
-    return Math.round((answerVotes / questionVotes.length) * 100);
+    return Number(((answerVotes / questionVotes.length) * 100).toFixed(0));
   }
 }

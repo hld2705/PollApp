@@ -1,0 +1,21 @@
+$breakpoints: (
+    zero: 0px,
+    small:480px,
+    medium:768px,
+    maximum: 1024px,
+    large: 3840px
+);
+
+@mixin respond($minsize: zero, $maxsize: large){
+    @media screen and (min-width: map-get($breakpoints, $minsize))
+    and (max-width: map-get($breakpoints, $maxsize)){
+        @content;
+    }
+}
+
+@mixin respond-up($minsize: medium, $maxsize: maximum) {
+    @media screen and (min-width: map-get($breakpoints, $minsize))
+    and (max-width: map-get($breakpoints, $maxsize)){
+        @content;
+    }
+}
