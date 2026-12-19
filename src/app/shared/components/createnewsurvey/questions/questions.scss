@@ -1,10 +1,13 @@
 @use '../../../../../mixins/main-mixin.scss' as mx;
+@use '../../../../../styles/mediaquery/mediaquery' as media;
 
 .questions {
     width: 100%;
     @include mx.flex-center($align: flex-start, $flex-direction: column, $justify: flex-start);
     margin: 0px;
     margin-top: 20px;
+    min-width: 0;
+    box-sizing: border-box;
 
     input:not([type='checkbox']) {
         @include mx.inputfield();
@@ -36,7 +39,8 @@
 }
 
 .answers {
-    min-width: 120%;
+    width: 100%;
+    min-width: 0%;
     @include mx.flex-center($align: flex-start, $flex-direction: column, $justify: flex-start);
 
     &__text {
@@ -72,9 +76,12 @@
     &__input {
         @include mx.flex-center($align: center, $flex-direction: row, $justify: space-between);
         @include mx.inputfield();
+        width: 100%;
         gap: 5px;
         padding-left: 0px;
         transition: opacity 0.2s ease;
+        box-sizing: border-box;
+        flex: 1;
 
         &--disabled {
             opacity: 0.35;
@@ -88,6 +95,7 @@
 
         .delete-icon {
             @include mx.deleteicon();
+            flex-shrink: 0;
         }
     }
 
@@ -112,10 +120,10 @@
         }
 
         &--warningmessage {
-                @include mx.mullish($size: 13px, $weight: 300, $color: #FEFDFF);
-                margin-right: 10px;
-                margin: 0px;
-                cursor: default;
+            @include mx.mullish($size: 13px, $weight: 300, $color: #FEFDFF);
+            margin-right: 10px;
+            margin: 0px;
+            cursor: default;
         }
     }
 }
@@ -132,7 +140,7 @@
     align-items: start;
 }
 
-.questions-list__items > .questions {
+.questions-list__items>.questions {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -144,3 +152,47 @@
 }
 
 
+@include media.respond(zero, medium) {
+
+    .questions-list__items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .questions,
+    .answers {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .answers__input {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        input {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+    }
+
+    .answers__text {
+        width: auto;
+        gap: 20px;
+    }
+
+    .answers__text--checkbox {
+        width: 100%;
+
+        input {
+            height: 15px;
+            width: 20px;
+        }
+    }
+}

@@ -1,4 +1,5 @@
 @use '../../../../mixins/main-mixin.scss' as mx;
+@use '../../../../styles/mediaquery/mediaquery' as media;
 
 :host {
     @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
@@ -125,7 +126,7 @@
 
         input {
             @include mx.inputfield();
-            min-width: 112%;
+            width: 100%;
 
             &:focus {
                 background-color: #FEE9D4;
@@ -159,7 +160,7 @@
 
     &__text {
         @include mx.flex-center($align: flex-start, $flex-direction: row, $justify: space-between);
-        min-width: 122%;
+        min-width: 0%;
 
         &--category {
             @include mx.flex-center($align: flex-start, $flex-direction: column, $justify: center);
@@ -235,10 +236,13 @@
 
     &__input {
         @include mx.flex-center($align: flex-start, $flex-direction: row, $justify: center);
+        width: 100%;
         gap: 10px;
 
         input {
             @include mx.inputfield();
+            flex: 1;
+            min-width: 0;
             padding-bottom: 80px;
             padding-right: 45px;
             padding-left: 13px;
@@ -271,6 +275,10 @@
             background-color: #ae7e5a;
         }
     }
+}
+
+.formsbubblerightside__button--responsive {
+    display: none;
 }
 
 .publishbutton {
@@ -336,5 +344,195 @@
     margin: 0px;
     position: absolute;
     top: 56px;
-    
+
+}
+
+.responsivelogoplacement {
+    display: none;
+}
+
+.draft__bubble--responsive {
+    display: none;
+}
+
+.delete-icon-responsive {
+    display: none;
+}
+
+@include media.respond(zero, small) {
+
+    .delete-icon {
+        display: none !important;
+    }
+
+    .formsbubblerightside__text {
+        @include mx.flex-center($align: flex-start, $justify: center, $flex-direction: row);
+    }
+
+    .delete-icon-responsive {
+        display: block;
+    }
+
+    .draft__bubble--responsive {
+        display: block;
+    }
+
+    .formsbubble {
+        padding: 40px 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .createnewsurveytext p {
+        font-size: 34px;
+    }
+
+    .surveynameform__input input {
+        min-width: auto;
+    }
+
+    .draft {
+        width: 90%;
+    }
+
+    .draft__bubble {
+        width: 18%
+    }
+}
+
+
+@include media.respond(zero, medium) {
+
+    .delete-icon {
+        display: none !important; 
+    }
+
+    .delete-icon-responsive {
+        display: block;
+    }
+
+    :host {
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: clip;
+    }
+
+    .responsivelogoplacement {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+
+    .formsbubble__top {
+        flex-direction: column;
+        gap: 40px;
+        width: 100%;
+    }
+
+    .formsbubble__leftside,
+    .formsbubblerightside,
+    .surveynameform,
+    .surveyenddate {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .surveynameform__input,
+    .surveyenddate__input,
+    .formsbubblerightside__input {
+        display: flex;
+        width: 100%;
+        align-items: center;
+    }
+
+    .surveynameform__input input,
+    .surveyenddate__input input,
+    .formsbubblerightside__input input {
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .formsbubblerightside {
+        margin: 0px;
+    }
+
+    .formsbubblerightside__button {
+        display: none;
+    }
+
+    .surveyenddate__text {
+        flex-direction: column;
+    }
+
+    .mainbubble__positioning {
+        align-items: flex-start;
+        padding: 0px;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .draft {
+        margin-top: 20px;
+        @include mx.flex-center($align: center, $justify: space-between, $flex-direction: row);
+        width: 80%;
+    }
+
+    .createnewsurveytext p {
+        word-break: break-all;
+        margin: 0px;
+    }
+
+    .draft__bubble--responsive {
+        @include mx.flex-center($align: center, $justify: center, $flex-direction: column);
+        background-color: #FFB7704D;
+        border-radius: 10px;
+        padding-top: 8px;
+        padding-right: 12px;
+        padding-bottom: 8px;
+        padding-left: 12px;
+        cursor: pointer;
+    }
+
+    .cancelbutton {
+        display: none;
+    }
+
+    .formsbubblerightside__button--responsiveplacement {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+    }
+
+    .formsbubblerightside__button--responsive {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+        gap: 6px;
+        padding-top: 8px;
+        padding-right: 12px;
+        padding-bottom: 8px;
+        padding-left: 12px;
+        border-radius: 10px;
+        background-color: #FFB7704D;
+        cursor: pointer;
+        margin-top: 50px;
+        color: white;
+        width: 50%;
+
+        p {
+            @include mx.nokora($size: 16px, $weight: 400);
+            margin: 0px;
+        }
+
+        &:hover {
+            background-color: #ae7e5a;
+        }
+    }
+
+    .publishbuttonplacement {
+        @include mx.flex-center($align: center, $justify: center, $flex-direction: row);
+        width: 100%;
+        margin-bottom: 20px;
+    }
 }

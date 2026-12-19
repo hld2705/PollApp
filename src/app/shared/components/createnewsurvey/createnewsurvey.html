@@ -1,8 +1,15 @@
+<div class="responsivelogoplacement" [routerLink]="['']">
+    <img src="./assets/Logo-responsive.svg">
+</div>
+
 <div class="mainbubble">
     <div class="mainbubble__positioning">
         <div class="draft">
             <div class="draft__bubble">
                 <p>Draft</p>
+            </div>
+            <div class="draft__bubble--responsive">
+                <img src="./assets/close.svg">
             </div>
         </div>
         <div class="createnewsurveytext">
@@ -51,7 +58,7 @@
                                     </div>
                                 </div>
                                 <div class="surveyenddate__text--category" (click)="toggleMenu()">
-                                    <div class="surveyenddate__text--arrow" >
+                                    <div class="surveyenddate__text--arrow">
                                         <p>Choose category</p>
                                         @if(menuOpen){
                                         <span>▲</span>
@@ -76,6 +83,9 @@
                     <div class="formsbubblerightside">
                         <div class="formsbubblerightside__text">
                             <p>Describing text <span>(optional)</span></p>
+                            <div class="delete-icon-responsive" (click)="deleteInput(survey.controls.description)">
+                                <img src="./assets/delete.svg">
+                            </div>
                         </div>
                         <div class="formsbubblerightside__input">
                             <input formControlName="description">
@@ -91,12 +101,21 @@
                     </div>
                 </div>
                 <app-questions [surveyForm]="survey"></app-questions>
+                <div class="formsbubblerightside__button--responsiveplacement">
+                    <div class="formsbubblerightside__button--responsive" (click)="addQuestion()">
+                        <p>Add next question</p>
+                        <img src="./assets/add_circle.svg">
+                    </div>
+                </div>
             </div>
+
+
         </form>
-        <div class="publishbutton" (click)="publishSurvey()">
-            <p>Publish</p>
-            <img src="./assets/check.svg">
+        <div class="publishbuttonplacement">
+            <div class="publishbutton" (click)="publishSurvey()">
+                <p>Publish</p>
+                <img src="./assets/check.svg">
+            </div>
         </div>
-        
     </div>
 </div>
