@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, HostListener } from '@angular/core';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Question, Answer, Survey, Vote } from '../../interfaces/interfaces';
@@ -6,6 +6,7 @@ import { readQuestionSupabase, readAnswerSupabase, readSurveySupabase, insertVot
 import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { createVotingForm } from '../../forms/forms'
 import { numberToLetter } from '../../pipes/numberToLetter'
+
 
 @Component({
   selector: 'app-surveydetails',
@@ -18,6 +19,7 @@ export class Surveydetails {
   surveyId = Number(this.route.snapshot.paramMap.get('id'));
   private router = inject(Router);
 
+  functionOpen = true;
 
   votingForms = signal<Record<number, FormArray<FormControl<boolean>>>>({});
   survey = signal<Survey | null>(null);
@@ -30,7 +32,6 @@ export class Surveydetails {
     const selectedSurvey = surveys.find(survey => survey.id === this.surveyId);
 
     if (!selectedSurvey) return;
-
     this.survey.set(selectedSurvey);
 
     const questions = await readQuestionSupabase(selectedSurvey.id);
@@ -96,6 +97,17 @@ export class Surveydetails {
     }
   }
 
+  @HostListener('window:resize')
+  onResize() {
+    if (window.innerWidth > 768) {
+      this.functionOpen = true;
+    }
+  }
+
+  functionMenu() {
+    this.functionOpen = !this.functionOpen;
+  }
+
   answerPercentage(questionId: number, answerId: number) {
     const questionVotes = this.votes().filter(
       vote => vote.question_id === questionId
@@ -104,9 +116,7 @@ export class Surveydetails {
     const answerVotes = questionVotes.filter(
       vote => vote.answer_id === answerId
     ).length;
-
     if (questionVotes.length === 0) return 0;
-
     return Number(((answerVotes / questionVotes.length) * 100).toFixed(0));
   }
 }

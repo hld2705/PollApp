@@ -11,6 +11,9 @@
                 <div class="draft__bubble">
                     <p>Published</p>
                 </div>
+                <div class="draft__bubble--responsive" [routerLink]="['']">
+                    <img src="./assets/close.svg">
+                </div>
             </div>
             <div class="surveydetails__category--enddate">
                 <p>Ends on {{survey()?.end_date | date:'dd.MM.yyyy' }}</p>
@@ -45,6 +48,16 @@
             </div>
         </div>
 
+        <div class="responsivefunction" (click)="functionMenu()">
+            <p>Close results</p>
+            @if(functionOpen){
+            <span>▲</span>
+            }@else{
+            <span>▼</span>
+            }
+        </div>
+
+        @if(functionOpen){
         <div class="surveydetails__rightbubble">
             <div class="surveydetails__rightbubble">
                 <div class="surveydetails__rightbubble--header">
@@ -77,5 +90,7 @@
                 </div>
             </div>
         </div>
+        }
+
     </div>
 </div>

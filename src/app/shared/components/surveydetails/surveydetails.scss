@@ -1,6 +1,7 @@
 @use '../../../../mixins/main-mixin.scss' as mx;
 @use '../createnewsurvey/createnewsurvey';
 @use '../../../layout/header/header/header.scss';
+@use '../../../../styles/mediaquery/mediaquery' as media;
 
 :host {
     @include mx.flex-center($align: center, $flex-direction: column, $justify: center);
@@ -20,6 +21,7 @@
         @include mx.flex-center($align: center, $flex-direction: row, $justify: space-between);
         width: 100%;
         margin-bottom: 30px;
+        max-width: 1640px;
     }
 
     &__leftbubble {
@@ -199,4 +201,80 @@
         }
     }
 
+}
+
+.draft__bubble--responsive {
+    display: none;
+}
+
+.responsivefunction {
+    display: none;
+}
+
+@include media.respond(zero, medium) {
+
+    .surveydetails__header {
+        padding-top: 20px;
+    }
+
+    .underheadertext__newsurveybutton {
+        display: none;
+    }
+
+    .bubblesplacement {
+        flex-direction: column;
+    }
+
+    .draft__bubble {
+        width: 32%;
+    }
+
+    .draft {
+        width: 100%;
+    }
+
+    .draft__bubble--responsive {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: center);
+        background-color: #FFCFA1;
+
+        img {
+            filter: invert(1);
+        }
+    }
+
+    .surveydetails__questions {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .surveydetails__leftbubble {
+        padding: 30px;
+        width: 85%;
+        border-top-right-radius: 100px;
+
+        h1 {
+            line-height: 1;
+        }
+    }
+
+    .surveydetails__rightbubble {
+        padding-bottom: 40px;
+        padding-top: 20px;
+        padding-left: 0px;
+    }
+
+    .surveydetails__category--enddate {
+        gap: 37px;
+    }
+
+    .responsivefunction {
+        @include mx.flex-center($align: center, $flex-direction: row, $justify: flex-start);
+        width: 100%;
+        cursor: pointer;
+        gap: 5px;
+        
+        p {
+            @include mx.mullish($size: 18px, $weight: 700, $color: 'black');
+        }
+    }
 }
