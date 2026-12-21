@@ -94,6 +94,9 @@ export class Createnewsurvey {
       );
   }
 
+  /**
+   * Clears the inputfields
+   */
   deleteInput(input: AbstractControl) {
     input.setValue('');
   }

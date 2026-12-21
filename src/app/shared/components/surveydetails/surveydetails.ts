@@ -43,11 +43,17 @@ export class Surveydetails {
     const answers = await readAnswerSupabase(questionId);
     this.answers.set(answers);
 
+    this.createVotingForms(questions, answers);
+
     const votes = await readVotesSupabase(questionId);
     this.votes.set(votes);
 
+  }
 
-    // Ovaj blok premjestiti u funkciju ne drzati ovako razbacano u ngOnInit
+  /**
+ * Creates a voting form for each question based on its answers.
+ */
+  createVotingForms(questions: Question[], answers: Answer[]) {
     const votingForms: Record<number, FormArray<FormControl<boolean>>> = {};
     for (const question of questions) {
       const questionAnswers = answers.filter(
@@ -56,19 +62,20 @@ export class Surveydetails {
       votingForms[question.id] = createVotingForm(questionAnswers.length);
     }
     this.votingForms.set(votingForms);
-
-    for (const question of questions) {
-      this.filteringAnswersId(question.id);
-    }
-
   }
 
+  /**
+   * Function that filter questionsId needed for the percentage calculation
+   */
   answersForQuestion(questionId: number) {
     return this.answers().filter(
       answer => answer.question_id === questionId
     );
   }
 
+  /**
+    * Function that gets answers and questions from voting form, needed for survey results
+    */
   filteringAnswersId(questionId: number) {
     const questionAnswers = this.answersForQuestion(questionId);
     const selectedAnswers = questionAnswers.filter((answer, index) => {
@@ -78,6 +85,9 @@ export class Surveydetails {
     return answerIds;
   }
 
+  /**
+   * Collects all of the votes 
+   */
   async completeSurvey() {
     const votes: { question_id: number; answer_id: number }[] = [];
     for (const question of this.questions()) {
@@ -97,6 +107,9 @@ export class Surveydetails {
     }
   }
 
+  /**
+   * Resizer so that the 'close results' function resizes on full window
+   */
   @HostListener('window:resize')
   onResize() {
     if (window.innerWidth > 768) {
@@ -104,15 +117,20 @@ export class Surveydetails {
     }
   }
 
+  /**
+   * Function that toggles the survey results when in responsive 
+   */
   functionMenu() {
     this.functionOpen = !this.functionOpen;
   }
 
+  /**
+   * Percentage calculator for the survey results
+   */
   answerPercentage(questionId: number, answerId: number) {
     const questionVotes = this.votes().filter(
       vote => vote.question_id === questionId
     );
-
     const answerVotes = questionVotes.filter(
       vote => vote.answer_id === answerId
     ).length;
