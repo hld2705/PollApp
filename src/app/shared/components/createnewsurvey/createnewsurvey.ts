@@ -15,6 +15,7 @@ import { AbstractControl } from '@angular/forms';
 export class Createnewsurvey {
 
   submitted = false;
+  showConfirmation = false;
 
   survey = createSurveyForm();
 
@@ -63,18 +64,32 @@ export class Createnewsurvey {
     this.submitted = true;
     this.survey.markAllAsTouched();
     if (this.survey.invalid) {
-      return;}
+      return;
+    }
     try {
       const surveyData = this.survey.getRawValue();
       const category = surveyData.category || 'All Surveys';
-      const cleanedData = {...surveyData, category, questions: this.cleanedQuestionsData(surveyData.questions)
+      const cleanedData = {
+        ...surveyData, category, questions: this.cleanedQuestionsData(surveyData.questions)
       };
       if (cleanedData.questions.length === 0) {
-        return;}
+        return;
+      }
       await pushToSupabase(cleanedData);
+      this.showConfirmationMessage();
+
     } catch (error) {
       console.error('ERROR PUBLISHING SURVEY:', error);
     }
+    
+  }
+
+  /**
+   * Sets the showConfirmation variable to true, which triggers the confirmation message to be displayed
+   */
+  showConfirmationMessage() {
+    this.showConfirmation = true;
+    console.log('Function triggered: showConfirmationMessage', this.showConfirmation);
   }
 
   /**
@@ -82,7 +97,8 @@ export class Createnewsurvey {
    */
   cleanedQuestionsData(questions: any[]) {
     return questions
-      .map(question => ({...question,
+      .map(question => ({
+        ...question,
         question: question.question.trim(),
         answers: question.answers
           .map((answer: string) => answer.trim())

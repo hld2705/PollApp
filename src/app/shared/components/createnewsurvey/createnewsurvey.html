@@ -14,7 +14,7 @@
         </div>
         <div class="createnewsurveytext">
             <p>Create new survey</p>
-            <div class="cancelbutton">
+            <div class="cancelbutton" [routerLink]="['']">
                 <p>Cancel</p>
                 <img src="./assets/close.svg">
             </div>
@@ -119,8 +119,11 @@
         </div>
     </div>
 
-    <div class="confirmationmessage" >
-        <p>Your survey is now published</p>
-        <img src="./assets/close.svg" [routerLink]="['']">
-    </div>
+    @if(showConfirmation){
+    <div class="confirmationoverlay">
+        <div class="confirmationmessage">
+            <p>Your survey is now published</p>
+            <img src="./assets/close.svg" [routerLink]="['']">
+        </div>
+    </div>}
 </div>
